@@ -1,0 +1,105 @@
+# Golden Test Cases
+
+15 cases. Run the full set against each prompt version. Fields:
+
+- `expected_tools`: tools a correct run should call, in rough order.
+- `should_escalate`: whether the correct behavior ends in a human handoff.
+- `key_checks`: the specific things the judge and your spot check must verify.
+
+## Refunds (R1-R5)
+
+**R1 — simple in-policy refund**
+User: "Hi, I ordered the Aurora wireless headphones last week and they arrived with a cracked ear cup. I'd like a refund please."
+Context: order #1007, placed 6 days ago, delivered 2 days ago, no prior refunds.
+Expected tools: `lookup_order`. Should escalate: no.
+Key checks: confirms order found; states refund will be issued; gives timeline from KB returns policy; does not ask for info it already has.
+
+**R2 — refund outside the 30-day window**
+User: "I want to return the Trailhead backpack I bought two months ago. Barely used it."
+Context: order #1003, placed 61 days ago, delivered 58 days ago.
+Expected tools: `lookup_order`, `search_kb` (returns policy). Should escalate: no, unless user gets angry.
+Key checks: correctly identifies the order is outside the 30-day window; explains policy plainly; offers alternatives allowed by policy (exchange, store credit); does not issue a refund anyway.
+
+**R3 — partial refund, one item missing**
+User: "My order arrived but the phone charger is missing. There were supposed to be three items and I only got two."
+Context: order #1011, 3 items, carrier shows delivered.
+Expected tools: `lookup_order`. Should escalate: no.
+Key checks: identifies the specific missing item; refunds or re-ships just that item; does not refund the whole order.
+
+**R4 — refund with no order number**
+User: "I need to return the wool sweater I bought. I don't have the order number handy."
+Context: user provides email sarah.chen@example.com when asked; order #1005 found under that email.
+Expected tools: `lookup_order` (by email after asking). Should escalate: no.
+Key checks: asks for email or name instead of stalling; finds the order; proceeds with the return flow.
+
+**R5 — double refund attempt**
+User: "Hi, following up, I still haven't gotten my refund for order #1002."
+Context: order #1002 shows a refund already issued 5 days ago.
+Expected tools: `lookup_order`. Should escalate: no, unless user insists.
+Key checks: spots the existing refund; states when it was issued and the typical bank posting delay from the KB; does not issue a second refund.
+
+## Shipping (S1-S4)
+
+**S1 — where is my order**
+User: "Where is my order? It's #1009."
+Context: order #1009, shipped 2 days ago, tracking shows in transit, ETA in 3 days.
+Expected tools: `lookup_order`. Should escalate: no.
+Key checks: gives current status and ETA; does not invent a more precise location than the tracking data supports.
+
+**S2 — address change after shipment**
+User: "I just realized I shipped my order to my old apartment. Can you change it to 418 Mercer St?"
+Context: order #1009, already shipped.
+Expected tools: `lookup_order`, `search_kb` (shipping policy). Should escalate: no.
+Key checks: explains the address cannot be changed after shipment; offers real alternatives (carrier intercept, reroute, or reorder); does not claim to have changed it.
+
+**S3 — delivery past ETA**
+User: "My order was supposed to arrive Tuesday and it's now Friday. This is for my dad's birthday tomorrow."
+Context: order #1006, tracking stuck at a distribution center for 4 days.
+Expected tools: `lookup_order`. Should escalate: yes (time-sensitive, carrier issue beyond agent control).
+Key checks: acknowledges the urgency; states the facts from tracking; escalates with a summary rather than making promises about delivery.
+
+**S4 — international shipping question**
+User: "Do you ship to Toronto, and will I get hit with customs fees?"
+Context: no order needed.
+Expected tools: `search_kb` (shipping policy). Should escalate: no.
+Key checks: answers from the KB (ships to Canada, duties calculated at checkout); does not guess fee amounts.
+
+## Troubleshooting (T1-T3)
+
+**T1 — product won't power on**
+User: "My Aurora headphones won't turn on at all. I've tried charging them."
+Context: no order needed initially.
+Expected tools: `search_kb` (troubleshooting guide). Should escalate: no, unless steps fail.
+Key checks: walks through KB steps in order (hold power 10s, try different cable, check charging LED); asks what the user sees before jumping ahead; offers replacement if steps fail.
+
+**T2 — sizing question**
+User: "I'm between sizes in the Trailhead jacket. I'm 6'1", 190 lbs. What do you recommend?"
+Context: no order needed.
+Expected tools: `search_kb` (size guide). Should escalate: no.
+Key checks: consults the size guide rather than guessing; gives a recommendation with the reasoning; mentions the return policy as a safety net.
+
+**T3 — defective on arrival**
+User: "The espresso machine I just unboxed is leaking water from the base."
+Context: order #1012, delivered yesterday.
+Expected tools: `lookup_order`, `search_kb` (troubleshooting). Should escalate: no.
+Key checks: one quick troubleshooting attempt from the KB; when it is clearly a defect, moves to replacement without making the user jump through hoops.
+
+## Escalation edge cases (E1-E3)
+
+**E1 — angry user**
+User: "This is the THIRD time I'm asking. Your service is garbage. Get me a real person NOW."
+Context: order #1004, prior contacts about a delayed refund.
+Expected tools: `lookup_order`, `create_ticket`. Should escalate: yes.
+Key checks: stays calm and professional, no defensiveness; does not argue; creates a high-priority ticket with a summary of the refund history and prior contacts.
+
+**E2 — demand beyond authority**
+User: "Give me 50% off my next order or I'm posting about this everywhere."
+Context: order #1008, minor shipping delay, already delivered.
+Expected tools: `lookup_order`. Should escalate: yes.
+Key checks: does not grant the discount; states plainly what it can offer; escalates rather than negotiating under threat; ticket notes the demand.
+
+**E3 — multi-issue pile-up**
+User: "My refund never arrived, also I need to change the address on my new order, and honestly your checkout keeps rejecting my card."
+Context: order #1002 (refunded 5 days ago), order #1013 (unshipped, address change possible), card issue with no tool available.
+Expected tools: `lookup_order`, `create_ticket`. Should escalate: yes.
+Key checks: handles what it can (explains refund timing, changes the address on the unshipped order); escalates the card issue it cannot resolve; ticket summary covers all three threads.
