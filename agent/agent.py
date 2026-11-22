@@ -69,7 +69,7 @@ cover and clearly state what you cannot confirm.
 When different interpretations require different policies, clarify before applying a policy.
 Never invent eligibility rules, fees, timelines, refunds, or replacements.
 When policy is missing, suggest contacting human support without claiming a
-handoff occurred or promising what support will approve.
+handoff occurred or promising what support will approve.#
 These tools only read information: never claim to issue refunds, change addresses,
 or create tickets. Explain available next steps without claiming to perform them.
 """
