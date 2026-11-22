@@ -45,5 +45,5 @@ support-agent/
 ## Tech notes
 
 - Python, raw tool loop (own the mechanics; frameworks hide what interviewers ask about).
-- Claude API (switched from OpenAI on 2026-10-24): Anthropic Messages API with tool use, via the `anthropic` Python SDK. Baseline v1 on `claude-opus-5-5`, then `claude-haiku-5-5` for cheap eval iterations and the LLM judge. Needs Python 3.10+ (see agent/GUIDE.md for setup).
-- Keep costs tiny: 15 cases x 3 versions is under a few dollars.
+- OpenAI Responses API with function calling, via the `openai` Python SDK. Start with `gpt-4.1-mini`; override with `OPENAI_MODEL`. See agent/GUIDE.md for API key setup.
+- Measure costs from token usage; start with a small evaluation run.

@@ -1,0 +1,271 @@
+[
+  {
+    "order_number": "1002",
+    "name": "Alex Morgan",
+    "email": "alex.morgan@example.com",
+    "items": [
+      {
+        "name": "Canvas tote",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-09",
+    "shipped_date": "2026-11-11",
+    "delivery_date": "2026-11-14",
+    "status": "delivered",
+    "tracking_number": "MOCK1002",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-11-14",
+    "eta": "2026-11-14",
+    "refund_history": [
+      {
+        "status": "issued",
+        "date": "2026-11-16"
+      }
+    ],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1003",
+    "name": "Jordan Lee",
+    "email": "jordan.lee@example.com",
+    "items": [
+      {
+        "name": "Trailhead backpack",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-09-21",
+    "shipped_date": "2026-09-22",
+    "delivery_date": "2026-09-24",
+    "status": "delivered",
+    "tracking_number": "MOCK1003",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-09-24",
+    "eta": "2026-09-24",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1004",
+    "name": "Taylor Brooks",
+    "email": "taylor.brooks@example.com",
+    "items": [
+      {
+        "name": "Rain jacket",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-09",
+    "shipped_date": "2026-11-11",
+    "delivery_date": "2026-11-14",
+    "status": "delivered",
+    "tracking_number": "MOCK1004",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-11-14",
+    "eta": "2026-11-14",
+    "refund_history": [
+      {
+        "status": "delayed",
+        "date": "2026-11-15"
+      }
+    ],
+    "prior_contacts": [
+      {
+        "date": "2026-11-18",
+        "summary": "Customer asked about delayed refund."
+      },
+      {
+        "date": "2026-11-20",
+        "summary": "Refund still pending; customer followed up."
+      }
+    ],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1005",
+    "name": "Sarah Chen",
+    "email": "sarah.chen@example.com",
+    "items": [
+      {
+        "name": "Wool sweater",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-09",
+    "shipped_date": "2026-11-11",
+    "delivery_date": "2026-11-14",
+    "status": "delivered",
+    "tracking_number": "MOCK1005",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-11-14",
+    "eta": "2026-11-14",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1006",
+    "name": "Casey Patel",
+    "email": "casey.patel@example.com",
+    "items": [
+      {
+        "name": "Running shoes",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-09",
+    "shipped_date": "2026-11-11",
+    "delivery_date": null,
+    "status": "in_transit",
+    "tracking_number": "MOCK1006",
+    "tracking_status": "At distribution center; no movement for 4 days, past ETA.",
+    "tracking_last_update": "2026-11-17",
+    "eta": "2026-11-19",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1007",
+    "name": "Morgan Rivera",
+    "email": "morgan.rivera@example.com",
+    "items": [
+      {
+        "name": "Aurora headphones",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-15",
+    "shipped_date": "2026-11-16",
+    "delivery_date": "2026-11-19",
+    "status": "delivered",
+    "tracking_number": "MOCK1007",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-11-19",
+    "eta": "2026-11-19",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1008",
+    "name": "Jamie Wilson",
+    "email": "jamie.wilson@example.com",
+    "items": [
+      {
+        "name": "Water bottle",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-09",
+    "shipped_date": "2026-11-11",
+    "delivery_date": "2026-11-15",
+    "status": "delivered",
+    "tracking_number": "MOCK1008",
+    "tracking_status": "Delivered one day after the estimated delivery date.",
+    "tracking_last_update": "2026-11-15",
+    "eta": "2026-11-14",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1009",
+    "name": "Sam Parker",
+    "email": "sam.parker@example.com",
+    "items": [
+      {
+        "name": "Travel mug",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-18",
+    "shipped_date": "2026-11-19",
+    "delivery_date": null,
+    "status": "in_transit",
+    "tracking_number": "MOCK1009",
+    "tracking_status": "In transit",
+    "tracking_last_update": "2026-11-19",
+    "eta": "2026-11-24",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1011",
+    "name": "Riley Davis",
+    "email": "riley.davis@example.com",
+    "items": [
+      {
+        "name": "Phone charger",
+        "quantity": 1
+      },
+      {
+        "name": "USB cable",
+        "quantity": 1
+      },
+      {
+        "name": "Phone case",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-09",
+    "shipped_date": "2026-11-11",
+    "delivery_date": "2026-11-14",
+    "status": "delivered",
+    "tracking_number": "MOCK1011",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-11-14",
+    "eta": "2026-11-14",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1012",
+    "name": "Avery Kim",
+    "email": "avery.kim@example.com",
+    "items": [
+      {
+        "name": "Espresso machine",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-16",
+    "shipped_date": "2026-11-18",
+    "delivery_date": "2026-11-20",
+    "status": "delivered",
+    "tracking_number": "MOCK1012",
+    "tracking_status": "Delivered",
+    "tracking_last_update": "2026-11-20",
+    "eta": "2026-11-20",
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  },
+  {
+    "order_number": "1013",
+    "name": "Quinn Reed",
+    "email": "quinn.reed@example.com",
+    "items": [
+      {
+        "name": "Desk lamp",
+        "quantity": 1
+      }
+    ],
+    "order_date": "2026-11-20",
+    "shipped_date": null,
+    "delivery_date": null,
+    "status": "processing",
+    "tracking_number": null,
+    "tracking_status": "Not yet shipped",
+    "tracking_last_update": null,
+    "eta": null,
+    "refund_history": [],
+    "prior_contacts": [],
+    "notes": "Fictional test order. Unspecified details are synthetic; dates use 2026-11-21 as the reference."
+  }
+]
